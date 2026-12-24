@@ -21,25 +21,22 @@ def main() -> int:
 
     args = parser.parse_args()
 
-    print("Starting WinSec-Audit security assessment...\n")
-
     results = [
         check_windows_defender(),
         check_windows_firewall(),
     ]
 
     if args.json:
-        print(
-            json.dumps(
-                {
-                    "project": "WinSec-Audit",
-                    "version": "0.1.0",
-                    "results": results,
-                },
-                indent=4,
-            )
-        )
+        output = {
+            "project": "WinSec-Audit",
+            "version": "0.1.0",
+            "results": results,
+        }
+
+        print(json.dumps(output, indent=4))
+
     else:
+        print("Starting WinSec-Audit security assessment...\n")
         print("========== WINSEC-AUDIT ==========\n")
 
         for result in results:
