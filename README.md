@@ -1,35 +1,38 @@
 # WinSec-Audit
 
-[!\[WinSec-Audit Tests](https://github.com/staplezulu/winsec-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/staplezulu/winsec-audit/actions/workflows/tests.yml)
+[![WinSec-Audit Tests](https://github.com/staplezulu/winsec-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/staplezulu/winsec-audit/actions/workflows/tests.yml)
 
-A Python-based Windows security auditing toolkit that inspects selected Windows security configurations and generates readable security reports.
+WinSec-Audit is an open-source Python toolkit for inspecting selected Windows security configurations and generating readable security reports.
 
-WinSec-Audit is an open-source project designed to help Windows users understand important security settings through simple, read-only checks.
+It is intended to help Windows users understand the status of a few important endpoint-security controls through straightforward, read-only checks.
 
 ## Features
 
-|Security Check|Description|Status|
-|-|-|-|
-|Windows Defender|Checks antivirus and real-time protection|Implemented|
-|Windows Firewall|Checks Domain, Private and Public profiles|Implemented|
-|BitLocker|Inspects drive encryption and protection status|Implemented|
-|JSON Reports|Generates structured security reports|Implemented|
-|HTML Reports|Generates browser-readable security reports|Implemented|
+| Security check or capability | Description | Status |
+|---|---|---|
+| Windows Defender | Checks antimalware service, antivirus and real-time protection status | Implemented |
+| Windows Firewall | Checks the Domain, Private and Public firewall profiles | Implemented |
+| BitLocker | Inspects detected volume encryption and protection status | Implemented |
+| JSON output | Prints structured assessment results | Implemented |
+| JSON reports | Saves assessment results as JSON files | Implemented |
+| HTML reports | Generates standalone, browser-readable reports | Implemented |
 
-## Technology Stack
+## Technology
 
-* Python 3
-* Windows PowerShell
-* Python unittest
-* Git and GitHub
-* GitHub Actions
+- Python 3
+- Windows PowerShell
+- Python standard library
+- `unittest` for automated tests
+- Git and GitHub
+- GitHub Actions
 
 ## Requirements
 
-* Windows 11 (tested)
-* Python 3.10 or newer
-* Windows PowerShell
-* Administrator privileges may be required for BitLocker inspection
+- Windows 11 (the currently verified platform)
+- Python 3.10 or newer
+- Windows PowerShell
+- Internet access to clone and install the repository
+- Administrator privileges may be required to retrieve BitLocker information
 
 Windows 10 compatibility has not yet been independently verified.
 
@@ -48,11 +51,13 @@ Create a virtual environment:
 py -m venv .venv
 ```
 
-Install the application:
+Install the project in editable mode:
 
 ```powershell
-.\\\\.venv\\\\Scripts\\\\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m pip install -e .
 ```
+
+The virtual environment does not need to be activated. The commands below invoke its Python interpreter directly.
 
 ## Usage
 
@@ -62,132 +67,126 @@ Run a standard security assessment:
 .\.venv\Scripts\python.exe -m winsec_audit.cli
 ```
 
-Display results in JSON:
+Display results as JSON:
 
 ```powershell
 .\.venv\Scripts\python.exe -m winsec_audit.cli --json
 ```
 
-Generate a JSON security report:
+Generate and save a JSON report:
 
 ```powershell
 .\.venv\Scripts\python.exe -m winsec_audit.cli --report
 ```
 
-Generate an HTML security report:
+Generate and save an HTML report:
 
 ```powershell
 .\.venv\Scripts\python.exe -m winsec_audit.cli --html
 ```
 
-Generated reports are saved locally in the `reports/` directory.
-
-For complete BitLocker information, run the application from an elevated PowerShell session if access is denied.
-
-## Automated Testing
-
-Run the automated tests:
+Generated reports are saved in the local `reports/` directory. Open that folder with:
 
 ```powershell
-.\\\\.venv\\\\Scripts\\\\python.exe -m unittest discover -s tests -v
+explorer .\reports
 ```
 
-The test suite covers:
+For complete BitLocker information, run PowerShell as Administrator if Windows denies access to the BitLocker management interface. The application does not enable, disable or change drive encryption.
 
-* Windows Defender checks
-* Windows Firewall checks
-* BitLocker checks
-* HTML report generation
-* HTML content escaping
-* Error handling
-* Unsupported operating systems
+## Automated tests
 
-GitHub Actions runs the automated test suite on Windows and Ubuntu using Python 3.12.
+Run the test suite:
 
-The Windows security checks use simulated responses during automated tests on non-Windows systems.
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-## Project Structure
+The current test suite contains 17 tests covering:
+
+- Windows Defender checks
+- Windows Firewall checks
+- BitLocker checks
+- HTML report generation
+- HTML content escaping
+- Error handling
+- Unsupported operating systems
+
+GitHub Actions runs the automated tests on Windows and Ubuntu using Python 3.12. On non-Windows runners, the Windows-specific checks are exercised with simulated responses; they do not inspect the Ubuntu host as though it were Windows.
+
+## Project structure
 
 ```text
 winsec-audit/
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
+├── docs/
+│   ├── INSTALLATION.md
+│   ├── USAGE.md
+│   ├── TESTING.md
+│   └── FEEDBACK.md
 ├── src/
-│   └── winsec\\\_audit/
-│       ├── \\\_\\\_init\\\_\\\_.py
+│   └── winsec_audit/
+│       ├── __init__.py
 │       ├── checks.py
 │       ├── cli.py
 │       └── reports.py
 ├── tests/
-│   ├── test\\\_checks.py
-│   ├── test\\\_bitlocker.py
-│   └── test\\\_reports.py
-├── README.md
-├── LICENSE
+│   ├── test_checks.py
+│   ├── test_bitlocker.py
+│   └── test_reports.py
 ├── .gitignore
-└── pyproject.toml
+├── LICENSE
+├── pyproject.toml
+└── README.md
 ```
 
-## Security and Privacy
+## Documentation
 
-WinSec-Audit is designed for authorized auditing of the user's own Windows computer.
+- [Installation guide](docs/INSTALLATION.md)
+- [Usage guide](docs/USAGE.md)
+- [External testing guide](docs/TESTING.md)
+- [Tester feedback form](docs/FEEDBACK.md)
 
-* Uses read-only security checks.
-* Does not intentionally modify Windows security settings.
-* Does not request or display BitLocker recovery keys.
-* Generates reports locally.
-* Does not automatically upload audit reports to GitHub.
+## Security, privacy and safe use
 
-Generated reports may contain system and security configuration information. Review reports carefully before sharing them.
+WinSec-Audit is intended for authorized auditing of a Windows computer that you own or are permitted to inspect.
 
-The `reports/` directory is excluded through `.gitignore` to help prevent accidental publication.
+- The implemented checks are designed to read security configuration; they do not intentionally change Windows security settings.
+- The application does not request or display BitLocker recovery keys.
+- Reports are generated locally and are not automatically uploaded to GitHub.
+- Generated reports may contain operating-system, drive and security-configuration information. Review and redact reports before sharing them.
+- The local `reports/` directory is excluded from Git using `.gitignore` to help prevent accidental publication.
 
 ## Limitations
 
-WinSec-Audit is an early-stage security auditing tool, not a complete vulnerability scanner.
+WinSec-Audit is an early-stage auditing utility, not a complete vulnerability scanner or a guarantee that a computer is secure.
 
-A PASS result only indicates that the implemented security checks returned the expected configuration values. It does not guarantee that a computer is completely secure.
+A `PASS` result means only that the implemented check returned the expected values for the fields it inspected. It does not establish that the system is free of vulnerabilities or compromise.
 
-The current BitLocker check does not distinguish full-volume encryption from used-space-only encryption.
+The current BitLocker check reports encryption completion and protection status. It does not determine whether encryption was originally configured for the entire volume or used space only.
 
-## Development Status
+The Windows security checks are Windows-specific. On other operating systems, they report that the checks are unsupported.
 
-Current development version: 0.1.0
+## Development status
 
-The project is actively being developed and maintained. Additional security checks and improvements are planned.
+Current release: `v0.1.0`
 
-## Contributions
+The project is under active development. Future work may include additional security checks, compatibility testing, documentation improvements and feedback-driven fixes.
 
-Contributions, bug reports, suggestions and improvements are welcome.
+## Contributing
 
-Please open an issue to discuss significant changes before submitting a pull request.
+Bug reports, suggestions and pull requests are welcome.
 
-
-
-\## Documentation
-
-
-
-Detailed project documentation is available here:
-
-
-
-\- \[Installation Guide](docs/INSTALLATION.md)
-
-\- \[Usage Guide](docs/USAGE.md)
-
-
+Please open an issue to discuss substantial changes before submitting a pull request. See the [external testing guide](docs/TESTING.md) for ways to try the project and report feedback.
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## Maintainer
 
 Naman Choudhary
 
-GitHub: https://github.com/staplezulu
-
-Repository: https://github.com/staplezulu/winsec-audit
-
+- GitHub profile: https://github.com/staplezulu
+- Repository: https://github.com/staplezulu/winsec-audit
