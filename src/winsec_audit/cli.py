@@ -10,7 +10,9 @@ from pathlib import Path
 from .checks import (
     check_windows_defender,
     check_windows_firewall,
+    check_windows_bitlocker,
 )
+
 from .reports import generate_html_report
 
 
@@ -47,13 +49,13 @@ def main() -> int:
     output_options.add_argument(
         "--report",
         action="store_true",
-        help="Generate and save a JSON security report",
+        help="Generate a JSON security report",
     )
 
     output_options.add_argument(
         "--html",
         action="store_true",
-        help="Generate and save an HTML security report",
+        help="Generate an HTML security report",
     )
 
     args = parser.parse_args()
@@ -61,6 +63,7 @@ def main() -> int:
     results = [
         check_windows_defender(),
         check_windows_firewall(),
+        check_windows_bitlocker(),
     ]
 
     report = build_report(results)
@@ -81,14 +84,12 @@ def main() -> int:
                 report_path = (
                     reports_dir / f"security-report-{timestamp}.html"
                 )
-
                 generate_html_report(report, report_path)
 
             else:
                 report_path = (
                     reports_dir / f"security-report-{timestamp}.json"
                 )
-
                 report_path.write_text(
                     json.dumps(report, indent=4) + "\n",
                     encoding="utf-8",
@@ -98,7 +99,10 @@ def main() -> int:
             print(f"Saved to: {report_path}")
 
         except (OSError, ValueError, TypeError) as error:
-            print(f"Unable to generate report: {error}", file=sys.stderr)
+            print(
+                f"Unable to generate report: {error}",
+                file=sys.stderr,
+            )
             return 1
 
     else:
