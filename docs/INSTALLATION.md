@@ -178,7 +178,7 @@ Display application help:
 
 ```powershell
 
-.\\.venv\\Scripts\\winsec-audit.exe --help
+.\.venv\Scripts\python.exe -m winsec_audit.cli --help
 
 ```
 

@@ -22,7 +22,7 @@ Run:
 
 ```powershell
 
-.\\.venv\\Scripts\\winsec-audit.exe
+.\.venv\Scripts\python.exe -m winsec_audit.cli
 
 ```
 
@@ -54,7 +54,7 @@ To display structured security assessment results:
 
 ```powershell
 
-.\\.venv\\Scripts\\winsec-audit.exe --json
+.\.venv\Scripts\python.exe -m winsec_audit.cli --json
 
 ```
 
@@ -90,7 +90,7 @@ Run:
 
 ```powershell
 
-.\\.venv\\Scripts\\winsec-audit.exe --report
+.\.venv\Scripts\python.exe -m winsec_audit.cli --report
 
 ```
 
@@ -122,7 +122,7 @@ Run:
 
 ```powershell
 
-.\\.venv\\Scripts\\winsec-audit.exe --html
+.\.venv\Scripts\python.exe -m winsec_audit.cli --html
 
 ```
 
@@ -292,7 +292,7 @@ Use the executable inside the virtual environment:
 
 ```powershell
 
-.\\.venv\\Scripts\\winsec-audit.exe
+.\.venv\Scripts\python.exe -m winsec_audit.cli
 
 ```
 

@@ -59,25 +59,25 @@ Install the application:
 Run a standard security assessment:
 
 ```powershell
-.\\\\.venv\\\\Scripts\\\\winsec-audit.exe
+.\.venv\Scripts\python.exe -m winsec_audit.cli
 ```
 
 Display results in JSON:
 
 ```powershell
-.\\\\.venv\\\\Scripts\\\\winsec-audit.exe --json
+.\.venv\Scripts\python.exe -m winsec_audit.cli --json
 ```
 
 Generate a JSON security report:
 
 ```powershell
-.\\\\.venv\\\\Scripts\\\\winsec-audit.exe --report
+.\.venv\Scripts\python.exe -m winsec_audit.cli --report
 ```
 
 Generate an HTML security report:
 
 ```powershell
-.\\\\.venv\\\\Scripts\\\\winsec-audit.exe --html
+.\.venv\Scripts\python.exe -m winsec_audit.cli --html
 ```
 
 Generated reports are saved locally in the `reports/` directory.
