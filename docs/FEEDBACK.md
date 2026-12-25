@@ -1,109 +1,35 @@
-# WinSec-Audit - Tester Feedback Form
+# WinSec-Audit - Tester Feedback
 
-Thank you for trying WinSec-Audit. Your feedback helps improve the reliability, usability and compatibility of this early-stage Windows security auditing toolkit.
+Thank you for testing WinSec-Audit.
 
-Please do not include passwords, BitLocker recovery keys, full audit reports, or other sensitive system information in your feedback.
+## Submit feedback online
 
-## 1. Test environment
+Please use the online Google Form. It is designed to be completed in a browser on a phone or computer; you do not need to download or edit this Markdown file.
 
-- Windows edition and version:
-- Python version:
-- Test date:
-- Did you run PowerShell as Administrator? (Yes / No)
-- WinSec-Audit version or Git commit:
+**[Open the WinSec-Audit Tester Feedback Form](https://docs.google.com/forms/d/e/1FAIpQLScY6CAp_p5u4mXMOSgp57jDC7HrDTtoIAyZCvOPkWzmIMuDFg/viewform)**
 
-Tester name or handle (optional):
+The form asks about:
 
-## 2. Installation
+- Your Windows and Python test environment.
+- Whether installation completed.
+- Windows Defender, Firewall and BitLocker results.
+- JSON and HTML report generation.
+- Bugs, usability and suggestions.
+- A privacy and safety confirmation.
 
-Did the installation complete successfully?
+## Privacy and safety
 
-- [ ] Yes
-- [ ] No
-- [ ] I needed assistance
+Do not submit passwords, BitLocker recovery keys, complete JSON or HTML security reports, computer names, usernames, private file paths, network details or other sensitive system information.
 
-What happened during installation?
+Share only sanitized error messages and relevant feedback.
 
-Error message, if any (remove personal information):
+Email collection is intended to be disabled. The form owner should verify its responder settings before sharing it widely.
 
-## 3. Security checks
+## Alternative: report an issue
 
-| Check | Worked | Failed | Not tested |
-|---|---|---|---|
-| Windows Defender | [ ] | [ ] | [ ] |
-| Windows Firewall | [ ] | [ ] | [ ] |
-| BitLocker | [ ] | [ ] | [ ] |
-
-Were the statuses and explanations understandable?
-
-Comments:
-
-## 4. Report generation
-
-| Feature | Worked | Failed | Not tested |
-|---|---|---|---|
-| JSON output (`--json`) | [ ] | [ ] | [ ] |
-| JSON report (`--report`) | [ ] | [ ] | [ ] |
-| HTML report (`--html`) | [ ] | [ ] | [ ] |
-| Opening the HTML report in a browser | [ ] | [ ] | [ ] |
-
-Comments:
-
-## 5. Bugs or unexpected behaviour
-
-Did you encounter a bug?
-
-- [ ] Yes
-- [ ] No
-
-If yes, provide:
-
-- Command or action that caused the issue:
-- Expected behaviour:
-- Actual behaviour:
-- Steps to reproduce:
-- Sanitized error message:
-
-Do not attach a complete security report. Remove usernames, computer names, private paths, network details and other identifying information from screenshots or logs.
-
-## 6. Overall feedback
-
-How would you rate the installation experience?
-
-- [ ] Excellent
-- [ ] Good
-- [ ] Average
-- [ ] Difficult
-
-How useful was the tool?
-
-- [ ] Very useful
-- [ ] Somewhat useful
-- [ ] Not useful yet
-
-What did you find most useful?
-
-What should be improved?
-
-Other suggestions:
-
-## 7. Privacy and safety confirmation
-
-Before submitting feedback, confirm:
-
-- [ ] I have not included passwords or BitLocker recovery keys.
-- [ ] I have removed personal information from logs and screenshots.
-- [ ] I have not uploaded my complete security report publicly.
-
-## 8. Submit feedback
-
-Please report reproducible bugs or suggestions through GitHub Issues:
+For a reproducible bug or feature suggestion, you can also open a GitHub issue:
 
 https://github.com/staplezulu/winsec-audit/issues
-
-Project repository:
-
-https://github.com/staplezulu/winsec-audit
 
 Thank you for helping improve WinSec-Audit.
 

@@ -57,8 +57,6 @@ Install the project in editable mode:
 .\.venv\Scripts\python.exe -m pip install -e .
 ```
 
-The virtual environment does not need to be activated. The commands below invoke its Python interpreter directly.
-
 ## Usage
 
 Run a standard security assessment:
@@ -101,52 +99,27 @@ Run the test suite:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The current test suite contains 17 tests covering:
+The current test suite contains 17 tests covering Windows Defender, Windows Firewall, BitLocker, HTML report generation, HTML content escaping, error handling and unsupported operating systems.
 
-- Windows Defender checks
-- Windows Firewall checks
-- BitLocker checks
-- HTML report generation
-- HTML content escaping
-- Error handling
-- Unsupported operating systems
-
-GitHub Actions runs the automated tests on Windows and Ubuntu using Python 3.12. On non-Windows runners, the Windows-specific checks are exercised with simulated responses; they do not inspect the Ubuntu host as though it were Windows.
-
-## Project structure
-
-```text
-winsec-audit/
-├── .github/
-│   └── workflows/
-│       └── tests.yml
-├── docs/
-│   ├── INSTALLATION.md
-│   ├── USAGE.md
-│   ├── TESTING.md
-│   └── FEEDBACK.md
-├── src/
-│   └── winsec_audit/
-│       ├── __init__.py
-│       ├── checks.py
-│       ├── cli.py
-│       └── reports.py
-├── tests/
-│   ├── test_checks.py
-│   ├── test_bitlocker.py
-│   └── test_reports.py
-├── .gitignore
-├── LICENSE
-├── pyproject.toml
-└── README.md
-```
+GitHub Actions runs the automated tests on Windows and Ubuntu using Python 3.12. On non-Windows runners, Windows-specific checks are exercised with simulated responses; they do not inspect the Ubuntu host as though it were Windows.
 
 ## Documentation
 
 - [Installation guide](docs/INSTALLATION.md)
 - [Usage guide](docs/USAGE.md)
 - [External testing guide](docs/TESTING.md)
-- [Tester feedback form](docs/FEEDBACK.md)
+- [Online tester feedback form](docs/FEEDBACK.md)
+
+## External testing
+
+Windows 11 users are welcome to try the project and share feedback.
+
+- [Open the v0.1.0 release](https://github.com/staplezulu/winsec-audit/releases/tag/v0.1.0)
+- [Open the external testing guide](https://github.com/staplezulu/winsec-audit/blob/main/docs/TESTING.md)
+- [Submit tester feedback](https://docs.google.com/forms/d/e/1FAIpQLScY6CAp_p5u4mXMOSgp57jDC7HrDTtoIAyZCvOPkWzmIMuDFg/viewform)
+- [Report a bug or suggest an improvement](https://github.com/staplezulu/winsec-audit/issues)
+
+Please do not submit passwords, BitLocker recovery keys, complete personal audit reports, computer names, usernames or other sensitive system information. Share only sanitized errors and feedback.
 
 ## Security, privacy and safe use
 
@@ -178,7 +151,7 @@ The project is under active development. Future work may include additional secu
 
 Bug reports, suggestions and pull requests are welcome.
 
-Please open an issue to discuss substantial changes before submitting a pull request. See the [external testing guide](docs/TESTING.md) for ways to try the project and report feedback.
+Please open an issue to discuss substantial changes before submitting a pull request.
 
 ## License
 
