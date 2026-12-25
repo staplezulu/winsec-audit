@@ -1,3 +1,4 @@
+
 import argparse
 import json
 import platform
@@ -10,6 +11,7 @@ from .checks import (
     check_windows_defender,
     check_windows_firewall,
 )
+from .reports import generate_html_report
 
 
 def build_report(results: list) -> dict:
@@ -34,22 +36,27 @@ def main() -> int:
         description="WinSec-Audit - Windows security auditing toolkit"
     )
 
-    parser.add_argument(
+    output_options = parser.add_mutually_exclusive_group()
+
+    output_options.add_argument(
         "--json",
         action="store_true",
         help="Display results in JSON format",
     )
 
-    parser.add_argument(
+    output_options.add_argument(
         "--report",
         action="store_true",
-        help="Generate and save a JSON security audit report",
+        help="Generate and save a JSON security report",
+    )
+
+    output_options.add_argument(
+        "--html",
+        action="store_true",
+        help="Generate and save an HTML security report",
     )
 
     args = parser.parse_args()
-
-    if args.json and args.report:
-        parser.error("Use either --json or --report, not both.")
 
     results = [
         check_windows_defender(),
@@ -61,7 +68,7 @@ def main() -> int:
     if args.json:
         print(json.dumps(report, indent=4))
 
-    elif args.report:
+    elif args.report or args.html:
         try:
             reports_dir = Path("reports")
             reports_dir.mkdir(parents=True, exist_ok=True)
@@ -70,20 +77,28 @@ def main() -> int:
                 "%Y%m%d_%H%M%S"
             )
 
-            report_path = (
-                reports_dir / f"security-report-{timestamp}.json"
-            )
+            if args.html:
+                report_path = (
+                    reports_dir / f"security-report-{timestamp}.html"
+                )
 
-            report_path.write_text(
-                json.dumps(report, indent=4) + "\n",
-                encoding="utf-8",
-            )
+                generate_html_report(report, report_path)
+
+            else:
+                report_path = (
+                    reports_dir / f"security-report-{timestamp}.json"
+                )
+
+                report_path.write_text(
+                    json.dumps(report, indent=4) + "\n",
+                    encoding="utf-8",
+                )
 
             print("Security report generated successfully.")
             print(f"Saved to: {report_path}")
 
-        except OSError as error:
-            print(f"Unable to save report: {error}", file=sys.stderr)
+        except (OSError, ValueError, TypeError) as error:
+            print(f"Unable to generate report: {error}", file=sys.stderr)
             return 1
 
     else:
